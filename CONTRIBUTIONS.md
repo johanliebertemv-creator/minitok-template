@@ -3,12 +3,8 @@
 **Required for pairs.** If you worked individually, delete the second row and
 write "Individual work" in the table below.
 
-## Team
-
-| Name | Student ID | GitHub username |
-|---|---|---|
-| <!-- full name --> | <!-- ID --> | <!-- @username --> |
-| <!-- full name --> | <!-- ID --> | <!-- @username --> |
+"Individual work"
+Abdulrahman Ahmed Saleh ID:202108385
 
 ## Contributions
 
