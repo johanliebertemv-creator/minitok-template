@@ -130,3 +130,34 @@ Partial bonus is not awarded; the gate is all-or-nothing.
    run at least once (even if red).
 2. **Final submission:** the last push before the deadline announced on
    Blackboard is graded.
+
+## Implementation and reproduction notes
+
+The regex parser constructs an AST with the specified operator precedence.
+Thompson fragments are combined under an epsilon start state; subset
+construction labels each accepting DFA state using specification order.
+Determinization includes the empty-subset dead state and therefore makes the
+transition function total over the NFA alphabet. The scanner stops when no
+accepting state remains reachable and keeps the last accepted prefix. It
+buffers the resulting tokens, so a scan failure prints no partial token output.
+The regex dialect deliberately treats `*` as one-or-more.
+
+Reproduce the comparison after installing the Part B dependency:
+
+```sh
+python -m pip install -r requirements.txt
+python -m partb.compare
+python grading/run_tests.py
+```
+
+`partb/corpus.txt`, `partb/tokens.json`, and `partb/results.json` record the
+input, the corpus-specific lexical specification, and observed results.
+The OTHER class is generated from the corpus characters; it is not a general
+Unicode fallback. The lexer skips whitespace but the BPE systems retain it,
+so token counts are not directly comparable. Scratch BPE is trained on this
+same corpus with 50 merges; it is character-based rather than byte-based.
+The sample `examples/sample.mini` intentionally includes an unsupported colon
+and consequently demonstrates the CLI error path.
+
+### Tools used
+

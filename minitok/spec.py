@@ -86,5 +86,36 @@ def load_spec(source: str | Path) -> TokenSpec:
     Returns a TokenSpec preserving the declared order (order defines
     priority for maximal-munch tie-breaking: earlier = higher priority).
     """
-    # TODO(PART A1): implement
-    raise NotImplementedError("load_spec is not implemented yet (Part A1)")
+    from .regex_compiler import RegexSyntaxError, compile_regex
+    try:
+        if isinstance(source, str) and source.lstrip().startswith("{"):
+            data = json.loads(source)
+        else:
+            data = json.loads(Path(source).read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, UnicodeDecodeError) as exc:
+        raise SpecError(f"invalid JSON: {exc}") from exc
+    if not isinstance(data, dict) or not isinstance(data.get("tokens"), list) or not data["tokens"]:
+        raise SpecError("tokens must be a non-empty list")
+    result = []
+    seen = set()
+    for entry in data["tokens"]:
+        if not isinstance(entry, dict):
+            raise SpecError("token entry must be an object")
+        name, regex, skip = entry.get("name"), entry.get("regex"), entry.get("skip", False)
+        if not isinstance(name, str) or not name:
+            raise SpecError("token name must be a non-empty string")
+        if name in seen:
+            raise SpecError(f"duplicate token name: {name}")
+        if not isinstance(regex, str) or not regex:
+            raise SpecError(f"empty or invalid regex for {name}")
+        if not isinstance(skip, bool):
+            raise SpecError(f"skip must be a boolean for {name}")
+        try:
+            nfa = compile_regex(regex)
+            if nfa.simulate(""):
+                raise SpecError(f"regex for {name} accepts empty input")
+        except RegexSyntaxError as exc:
+            raise SpecError(f"invalid regex for {name}: {exc}") from exc
+        seen.add(name)
+        result.append(TokenClass(name, regex, skip))
+    return TokenSpec(result)

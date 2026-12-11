@@ -1,0 +1,34 @@
+# Mini program: track an experiment and summarize its observations.
+def measure_gradient_norm(parameters):
+    total_squared = 0.0
+    for parameter in parameters:
+        gradient = parameter.gradient
+        total_squared = total_squared + gradient * gradient
+    return total_squared
+
+def update_parameters(parameters, learning_rate, threshold):
+    observed_norm = measure_gradient_norm(parameters)
+    if observed_norm > threshold:
+        scale = threshold / observed_norm
+    else:
+        scale = 1.0
+    for parameter in parameters:
+        parameter.value = parameter.value - learning_rate * scale * parameter.gradient
+    return observed_norm
+
+experiment_name = "extraordinarily_unpredictable_optimization"
+learning_rate = 0.00012345
+training_steps = 12000
+results = []
+for step in range(training_steps):
+    norm = update_parameters(model_parameters, learning_rate, 3.14)
+    results.append(norm)
+    if step == 42:
+        print("training checkpoint", step, norm)
+print("final observation", results[-1])
+
+Tokenization turns a sequence of characters into pieces that another system can process. A lexer follows rules written by its designer. It might group a long identifier into a single token, even if that identifier contains a word nobody has encountered before. For example, antidisestablishmentarianism and quizzaciously are uncommon strings, but a letter-based lexer can recognize them without adding either word to a dictionary. Numbers such as 1234567890 and 3.14159265 are also useful examples because different tokenizers split them in different ways.
+
+A subword tokenizer learns pieces from a training corpus. Frequent fragments can become tokens, while rare fragments may be broken into shorter pieces. In this experiment, we compare the output of a hand-written finite automaton with a character-based byte-pair encoding prototype and a production byte-level encoding. These are distinct systems with different vocabularies and training data, so their token counts do not measure quality by themselves. We include emoji such as 🚀, 🧪, and 😊 to observe how Unicode characters are handled. A good comparison reports the exact input and settings, so the result can be reproduced and checked later.
+
+The second paragraph adds more natural prose. Optimization studies how model parameters change during training. Gradient clipping may limit a large update, while learning rates determine how strongly each update affects the parameters. Results vary across datasets and models, and experiments require careful controls, repeatable measurements, and transparent reporting. Numbers 2027, 0.001, 987654321 and names such as hyperparameter_sensitivity_analysis provide additional test cases.

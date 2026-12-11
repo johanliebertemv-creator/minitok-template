@@ -1,0 +1,280 @@
+{
+  "corpus_utf8_bytes": 2717,
+  "corpus_characters": 2708,
+  "minitok": {
+    "tokens_excluding_whitespace": 447,
+    "token_classes": 5,
+    "distinct_observed_lexemes": 236
+  },
+  "tiktoken": {
+    "encoding": "cl100k_base",
+    "vocabulary_slots": 100277,
+    "tokens": 536,
+    "distinct_observed_token_ids": 302
+  },
+  "scratch_bpe": {
+    "merge_count": 50,
+    "initial_distinct_characters": 68,
+    "final_distinct_observed_tokens": 114,
+    "tokens": 1734,
+    "first_10_merges": [
+      [
+        " ",
+        " "
+      ],
+      [
+        "e",
+        "r"
+      ],
+      [
+        "r",
+        "a"
+      ],
+      [
+        "e",
+        " "
+      ],
+      [
+        "i",
+        "n"
+      ],
+      [
+        "e",
+        "n"
+      ],
+      [
+        "s",
+        " "
+      ],
+      [
+        " ",
+        "a"
+      ],
+      [
+        "  ",
+        "  "
+      ],
+      [
+        "r",
+        "e"
+      ]
+    ]
+  },
+  "cases": {
+    "antidisestablishmentarianism": {
+      "minitok": [
+        "antidisestablishmentarianism"
+      ],
+      "scratch_bpe": [
+        "an",
+        "t",
+        "i",
+        "di",
+        "se",
+        "st",
+        "a",
+        "b",
+        "l",
+        "i",
+        "s",
+        "h",
+        "m",
+        "ent",
+        "ar",
+        "i",
+        "an",
+        "i",
+        "s",
+        "m"
+      ],
+      "tiktoken_ids": [
+        519,
+        85342,
+        34500,
+        479,
+        8997,
+        2191
+      ],
+      "tiktoken_token_bytes": [
+        "616e74",
+        "69646973",
+        "65737461626c697368",
+        "6d656e74",
+        "617269616e",
+        "69736d"
+      ]
+    },
+    "extraordinarily_unpredictable_optimization": {
+      "minitok": [
+        "extraordinarily_unpredictable_optimization"
+      ],
+      "scratch_bpe": [
+        "e",
+        "x",
+        "t",
+        "ra",
+        "or",
+        "d",
+        "in",
+        "ar",
+        "i",
+        "l",
+        "y",
+        "_",
+        "u",
+        "n",
+        "p",
+        "re",
+        "di",
+        "c",
+        "t",
+        "a",
+        "b",
+        "le",
+        "_",
+        "o",
+        "p",
+        "t",
+        "i",
+        "m",
+        "i",
+        "z",
+        "at",
+        "i",
+        "on"
+      ],
+      "tiktoken_ids": [
+        15824,
+        6114,
+        6751,
+        5012,
+        35798,
+        481,
+        15382,
+        67064
+      ],
+      "tiktoken_token_bytes": [
+        "6578747261",
+        "6f7264696e",
+        "6172696c79",
+        "5f756e",
+        "70726564696374",
+        "61626c65",
+        "5f6f7074",
+        "696d697a6174696f6e"
+      ]
+    },
+    "1234567890": {
+      "minitok": [
+        "1234567890"
+      ],
+      "scratch_bpe": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "0"
+      ],
+      "tiktoken_ids": [
+        4513,
+        10961,
+        16474,
+        15
+      ],
+      "tiktoken_token_bytes": [
+        "313233",
+        "343536",
+        "373839",
+        "30"
+      ]
+    },
+    "3.14159265": {
+      "minitok": [
+        "3.14159265"
+      ],
+      "scratch_bpe": [
+        "3",
+        ".",
+        "1",
+        "4",
+        "1",
+        "5",
+        "9",
+        "2",
+        "6",
+        "5"
+      ],
+      "tiktoken_ids": [
+        18,
+        13,
+        9335,
+        20128,
+        2397
+      ],
+      "tiktoken_token_bytes": [
+        "33",
+        "2e",
+        "313431",
+        "353932",
+        "3635"
+      ]
+    },
+    "🚀": {
+      "minitok": [
+        "🚀"
+      ],
+      "scratch_bpe": [
+        "🚀"
+      ],
+      "tiktoken_ids": [
+        9468,
+        248,
+        222
+      ],
+      "tiktoken_token_bytes": [
+        "f09f",
+        "9a",
+        "80"
+      ]
+    },
+    "🧪": {
+      "minitok": [
+        "🧪"
+      ],
+      "scratch_bpe": [
+        "🧪"
+      ],
+      "tiktoken_ids": [
+        9468,
+        100,
+        103
+      ],
+      "tiktoken_token_bytes": [
+        "f09f",
+        "a7",
+        "aa"
+      ]
+    },
+    "😊": {
+      "minitok": [
+        "😊"
+      ],
+      "scratch_bpe": [
+        "😊"
+      ],
+      "tiktoken_ids": [
+        76460,
+        232
+      ],
+      "tiktoken_token_bytes": [
+        "f09f98",
+        "8a"
+      ]
+    }
+  }
+}

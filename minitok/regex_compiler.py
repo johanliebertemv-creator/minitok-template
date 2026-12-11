@@ -39,17 +39,98 @@ class _Node:
 
 
 def parse(regex: str) -> _Node:
-    """Parse a regex string into an AST. Raise RegexSyntaxError on bad input."""
-    # TODO(PART A2): implement
-    raise NotImplementedError("parse is not implemented yet (Part A2)")
+    """Parse the project dialect, with postfix repetition binding most tightly."""
+    pos = 0
+    def union():
+        nonlocal pos
+        nodes = [concat()]
+        while pos < len(regex) and regex[pos] == "|":
+            pos += 1
+            nodes.append(concat())
+        return nodes[0] if len(nodes) == 1 else _Node("union", children=nodes)
+    def concat():
+        nonlocal pos
+        nodes = []
+        while pos < len(regex) and regex[pos] not in ")|":
+            node = atom()
+            while pos < len(regex) and regex[pos] == "*":
+                pos += 1
+                node = _Node("plus", children=[node])
+            nodes.append(node)
+        if not nodes:
+            raise RegexSyntaxError(f"expected expression at position {pos}")
+        return nodes[0] if len(nodes) == 1 else _Node("concat", children=nodes)
+    def atom():
+        nonlocal pos
+        c = regex[pos]
+        pos += 1
+        if c == "(":
+            node = union()
+            if pos >= len(regex) or regex[pos] != ")":
+                raise RegexSyntaxError("unbalanced parentheses")
+            pos += 1
+            return node
+        if c == "*":
+            raise RegexSyntaxError("unexpected repetition operator")
+        if c == "\\":
+            if pos == len(regex):
+                raise RegexSyntaxError("dangling escape")
+            c = regex[pos]
+            pos += 1
+            return _Node("literal", c)
+        if c == "<":
+            end = regex.find(">", pos)
+            name = regex[pos:end] if end >= 0 else ""
+            if name and name.isascii() and name.isalpha():
+                if name not in ("letter", "digit"):
+                    raise RegexSyntaxError(f"unknown shorthand class: {name}")
+                pos = end + 1
+                return _Node("class", name)
+        return _Node("literal", c)
+    node = union()
+    if pos != len(regex):
+        raise RegexSyntaxError(f"unexpected character at position {pos}")
+    return node
 
 
 def compile_regex(regex: str) -> NFA:
-    """Compile a regex string to an NFA (see automata.NFA for the model).
-
-    The returned NFA must accept exactly the (non-empty) language of the
-    regex, have exactly one start state and one accept state, and use
-    epsilon transitions as needed (automata.EPS).
-    """
-    # TODO(PART A2): implement
-    raise NotImplementedError("compile_regex is not implemented yet (Part A2)")
+    """Construct one Thompson fragment for each node of the parsed expression."""
+    from string import ascii_letters, digits
+    from .automata import EPS
+    tree = parse(regex)
+    nfa = NFA()
+    def state():
+        q = len(nfa.states)
+        nfa.states.add(q)
+        return q
+    def edge(a, symbol, b):
+        nfa.transitions.setdefault(a, {}).setdefault(symbol, set()).add(b)
+        if symbol != EPS:
+            nfa.alphabet.add(symbol)
+    def build(node):
+        a, b = state(), state()
+        if node.kind in ("literal", "class"):
+            chars = node.value if node.kind == "literal" else (ascii_letters if node.value == "letter" else digits)
+            for ch in chars:
+                edge(a, ch, b)
+        elif node.kind == "union":
+            for child in node.children:
+                x, y = build(child)
+                edge(a, EPS, x)
+                edge(y, EPS, b)
+        elif node.kind == "concat":
+            previous = a
+            for child in node.children:
+                x, y = build(child)
+                edge(previous, EPS, x)
+                previous = y
+            edge(previous, EPS, b)
+        elif node.kind == "plus":
+            x, y = build(node.children[0])
+            edge(a, EPS, x)
+            edge(y, EPS, x)
+            edge(y, EPS, b)
+        return a, b
+    nfa.start, end = build(tree)
+    nfa.accepts = {end}
+    return nfa
